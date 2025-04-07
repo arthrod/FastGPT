@@ -3,9 +3,11 @@ import os
 from io import BytesIO
 import requests
 from multiprocessing import Process
+from security import safe_requests
+
 def request_(file_path):
     url = "http://127.0.0.1:7231/v1/parse/file"
-    response = requests.get(file_path)
+    response = safe_requests.get(file_path)
     if response.status_code == 200:
         file_data = BytesIO(response.content)
         pdf_name = os.path.basename(file_path)
