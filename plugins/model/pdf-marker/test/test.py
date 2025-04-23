@@ -5,12 +5,12 @@ import requests
 from multiprocessing import Process
 def request_(file_path):
     url = "http://127.0.0.1:7231/v1/parse/file"
-    response = requests.get(file_path)
+    response = requests.get(file_path, timeout=60)
     if response.status_code == 200:
         file_data = BytesIO(response.content)
         pdf_name = os.path.basename(file_path)
         files = {'file': (pdf_name, file_data, 'application/pdf')}
-        response = requests.post(url, files=files)
+        response = requests.post(url, files=files, timeout=60)
         if response.status_code == 200:
             print("Response JSON:", json.dumps(response.json(), indent=4, ensure_ascii=False))
         else:

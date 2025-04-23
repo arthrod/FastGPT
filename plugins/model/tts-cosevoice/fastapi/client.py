@@ -16,7 +16,7 @@ def main():
             'tts': args.tts_text,
             'role': args.spk_id
         }
-        response = requests.request("POST", url, data=payload)
+        response = requests.request("POST", url, data=payload, timeout=60)
         saveResponse(args.tts_wav, response)
     elif args.mode == 'zero_shot':
         url = api + "/api/inference/zero-shot"
@@ -25,7 +25,7 @@ def main():
             'prompt': args.prompt_text
         }
         files=[('audio', ('prompt_audio.wav', open(args.prompt_wav,'rb'), 'application/octet-stream'))]
-        response = requests.request("POST", url, data=payload, files=files)
+        response = requests.request("POST", url, data=payload, files=files, timeout=60)
         saveResponse(args.tts_wav, response)
     elif args.mode == 'cross_lingual':
         url = api + "/api/inference/cross-lingual"
@@ -33,7 +33,7 @@ def main():
             'tts': args.tts_text,
         }
         files=[('audio', ('prompt_audio.wav', open(args.prompt_wav,'rb'), 'application/octet-stream'))]
-        response = requests.request("POST", url, data=payload, files=files)
+        response = requests.request("POST", url, data=payload, files=files, timeout=60)
         saveResponse(args.tts_wav, response)
     else:
         url = api + "/api/inference/instruct"
@@ -42,7 +42,7 @@ def main():
             'role': args.spk_id,
             'instruct': args.instruct_text
         }
-        response = requests.request("POST", url, data=payload)
+        response = requests.request("POST", url, data=payload, timeout=60)
         saveResponse(args.tts_wav, response)
     logging.info("Response save to {}", args.tts_wav)
 
