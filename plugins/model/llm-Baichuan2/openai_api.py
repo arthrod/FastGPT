@@ -14,8 +14,8 @@ from typing import Any, Dict, List, Optional, Union
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from sse_starlette.sse import ServerSentEvent, EventSourceResponse
 from transformers.generation.utils import GenerationConfig
-import random
 import string
+import secrets
 
 
 @asynccontextmanager
@@ -116,7 +116,7 @@ class ChatCompletionResponse(BaseModel):
 
 def generate_id():
     possible_characters = string.ascii_letters + string.digits
-    random_string = ''.join(random.choices(possible_characters, k=29))
+    random_string = ''.join(secrets.SystemRandom().choices(possible_characters, k=29))
     return 'chatcmpl-' + random_string
     
 
